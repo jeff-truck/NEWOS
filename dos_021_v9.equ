@@ -1,0 +1,634 @@
+;-----------------------------------------------------------
+; DOS IO CONTROL
+; 
+DOS_021_FDCBOARD                          EQU $08
+DOS_021_IO_READ_MAIN_STATUS               EQU P4
+DOS_021_IO_WRITE_COMMAND                  EQU P5
+DOS_021_IO_READ_RESULT                    EQU P5
+DOS_021_IO_WRITE_DMA_CONTROL              EQU P4
+DOS_021_IO_WRITE_DMA_COUNT                EQU P7
+;
+;-----------------------------------------------------------
+; GENERAL VALUES
+;
+DOS_021_MAXUNIT                           EQU $01
+DOS_021_TIMEOUT                           EQU $FFFF
+DOS_021_DISK_TRACKS_LIMIT                 EQU 80
+DOS_021_SSL                               EQU $02
+DOS_021_TOTAL_SECTORS                     EQU 1440
+DOS_021_MAXIMUM_LBA                       EQU $059F
+;--
+DOS_021_SPT                               EQU $09
+DOS_021_GPL_RW                            EQU $1B
+DOS_021_GPL_FMT                           EQU $54
+DOS_021_DMA_CNT                           EQU $04
+;--
+DOS_021_CMD_TABLE_ENTRY_SIZE              EQU $0B
+;--
+DOS_021_MAT_WATERMARK_1                   EQU 'V'
+DOS_021_MAT_WATERMARK_2                   EQU '9'
+;--
+DOS_021_DIR_LAST_SECTOR                   EQU $FF
+DOS_021_FAT_LAST_SECTOR                   EQU $FF
+;
+;-----------------------------------------------------------
+; DOS FUNCTION CODE NAMES
+;
+;--
+;-- UDR BASED COMMANDS
+DOS_021_FORMAT_FULL                       EQU $00
+DOS_021_FORMAT_QUICK                      EQU $01
+DOS_021_FORMAT_LABEL                      EQU $02
+DOS_021_MOUNT                             EQU $03
+DOS_021_DIR_SCAN_LISTING                  EQU $04
+DOS_021_FILE_OPEN                         EQU $05
+DOS_021_DIR_SCAN_FIND_ITEM                EQU $06
+DOS_021_MKDIR                             EQU $07
+DOS_021_CD                                EQU $08
+DOS_021_RMDIR                             EQU $09
+DOS_021_LINK_FCB                          EQU $0A
+;--
+;-- FCB BASED COMMANDS
+DOS_021_FCB_READ_BINARY_FILE              EQU $00
+DOS_021_FCB_WRITE_BINARY_FILE             EQU $01
+DOS_021_FCB_READ_CURRENT_FAT              EQU $02
+DOS_021_FCB_DELETE_FILE                   EQU $03
+DOS_021_FCB_READ_SECTOR                   EQU $04
+DOS_021_FCB_WRITE_SECTOR                  EQU $05
+DOS_021_FCB_SEEK_ADDRESS                  EQU $06
+DOS_021_FCB_SEEK_LBA                      EQU $07         
+DOS_021_FCB_PRINT_DETAIL                  EQU $08
+DOS_021_FCB_READ_DYNAMIC_SECTOR           EQU $09
+DOS_021_FCB_WRITE_DYNAMIC_SECTOR          EQU $0A
+DOS_021_FCB_CLOSE_FILE                    EQU $0B
+DOS_021_FCB_READ_CYLINDER                 EQU $0C
+DOS_021_FCB_WRITE_CYLINDER                EQU $0D
+DOS_021_FCB_READ_SEQ_LENGTH               EQU $0E
+DOS_021_FCB_READ_SEQ_DELIMITED            EQU $0F
+DOS_021_FCB_WRITE_SEQ_LENGTH              EQU $10
+DOS_021_FCB_WRITE_SEQ_DELIMITED           EQU $11
+DOS_021_FCB_BM_SYNC_SETUP                 EQU $12
+;--
+;-- DOS HELPER COMMANDS
+DOS_021_HELPER_20_FIND_UDR                EQU $20
+DOS_021_HELPER_21_FIND_FCB                EQU $21
+
+
+
+;
+;-----------------------------------------------------------
+; MAIN STATUS CODES
+;
+DOS_021_STATUS_OK                         EQU $00
+DOS_021_ERROR_NOT_MOUNTED                 EQU $01
+DOS_021_ERROR_FUNCTION_CD                 EQU $02
+DOS_021_ERROR_SPECIFY                     EQU $03
+DOS_021_ERROR_DRIVE_INIT                  EQU $04
+DOS_021_ERROR_FORMAT                      EQU $05
+DOS_021_ERROR_RECALIBRATE                 EQU $06
+DOS_021_ERROR_SECTOR_IO                   EQU $07
+DOS_021_ERROR_MAT_IO                      EQU $08
+DOS_021_ERROR_MOUNT                       EQU $09
+DOS_021_ERROR_DIR_IO                      EQU $0A
+DOS_021_ERROR_SCAN_DIR                    EQU $0B
+DOS_021_ERROR_FILE_OPEN                   EQU $0C
+DOS_021_ERROR_FILE_OPEN_BADMODE           EQU $0D
+DOS_021_ERROR_FILE_OPEN_BADNAME           EQU $0E
+DOS_021_ERROR_FILE_OPEN_BADALLOC          EQU $0F
+DOS_021_ERROR_BAD_ALLOC_REQUEST           EQU $10
+DOS_021_ERROR_BAD_SINGLE_REQUEST          EQU $11
+DOS_021_ERROR_NO_SPACE_LEFT               EQU $12
+DOS_021_ERROR_FATM_BADFUNCCD              EQU $13
+DOS_021_ERROR_FILE_NOT_EXIST              EQU $14
+DOS_021_ERROR_FILE_EXISTS                 EQU $15
+DOS_021_ERROR_FAT_IO                      EQU $16
+DOS_021_ERROR_WRITE_LBA                   EQU $17
+DOS_021_ERROR_IO_LBA                      EQU $18
+DOS_021_ERROR_INV_DEALLOC_REQ             EQU $19
+DOS_021_ERROR_DIR_EXISTS                  EQU $1A
+DOS_021_ERROR_DIR_NOT_EXIST               EQU $1B
+DOS_021_ERROR_PP_ZERO_ITEMS               EQU $1C
+DOS_021_ERROR_BUF_SECTOR_SZ_INV           EQU $1D
+DOS_021_ERROR_FILE_NOT_DYNAMIC            EQU $1E
+DOS_021_ERROR_SEEK_MISS                   EQU $1F
+DOS_021_ERROR_NO_CELLS                    EQU $20
+DOS_021_ERROR_INV_SEEK_ARG                EQU $21
+DOS_021_ERROR_DIR_NOT_EMPTY               EQU $22
+DOS_021_ERROR_NOT_DIRECTORY               EQU $23
+DOS_021_ERROR_CYLINDER_IO                 EQU $24
+DOS_021_ERROR_DYN_READ                    EQU $25
+DOS_021_ERROR_EOF                         EQU $26
+DOS_021_ERROR_DYN_WRITE                   EQU $27
+DOS_021_ERROR_DEBUG                       EQU $FF
+
+;
+;-----------------------------------------------------------
+; DIR FILE TYPE VALUES
+;
+DOS_021_DIR_FILE_TYPE_DIRECTORY           EQU $00
+DOS_021_DIR_FILE_TYPE_FAT                 EQU $01
+DOS_021_DIR_FILE_TYPE_EMPTY               EQU $02
+DOS_021_DIR_FILE_TYPE_FILE                EQU $03
+DOS_021_DIR_FILE_TYPE_EXECUTABLE          EQU $04
+DOS_021_DIR_FILE_TYPE_TEXT                EQU $05
+DOS_021_DIR_FILE_TYPE_BATCH               EQU $06
+DOS_021_DIR_FILE_TYPE_EXH                 EQU $07
+DOS_021_DIR_FILE_TYPE_EXF                 EQU $08
+DOS_021_DIR_FILE_TYPE_SEQ                 EQU $09
+;
+;-----------------------------------------------------------
+; DIR SCAN MODES
+;
+DOS_021_DIR_SCAN_MODE_FIND_ITEM           EQU $01
+DOS_021_DIR_SCAN_MODE_LISTING             EQU $02
+DOS_021_DIR_SCAN_MODE_STATS               EQU $03
+;
+;-----------------------------------------------------------
+; HELPER EQUATES
+;
+DOS_021_UDR0                              EQU $00
+DOS_021_UDR1                              EQU $01
+DOS_021_UDR2                              EQU $02
+DOS_021_UDR3                              EQU $03
+;--                                                                  HH UD
+DOS_021_SYS_FCB0                          EQU HIGH(M_DOS_SYS_FCB0) ; 14 00
+DOS_021_SYS_FCB1                          EQU HIGH(M_DOS_SYS_FCB1) ; 15 01
+DOS_021_SYS_FCB2                          EQU HIGH(M_DOS_SYS_FCB2) ; 16 02
+DOS_021_SYS_FCB3                          EQU HIGH(M_DOS_SYS_FCB3) ; 17 03
+DOS_021_USR_FCB0                          EQU HIGH(M_DOS_USR_FCB0) ; 18 04
+DOS_021_USR_FCB1                          EQU HIGH(M_DOS_USR_FCB1) ; 19 05
+DOS_021_USR_FCB2                          EQU HIGH(M_DOS_USR_FCB2) ; 1A 06
+DOS_021_USR_FCB3                          EQU HIGH(M_DOS_USR_FCB3) ; 1B 07
+DOS_021_USR_FCB4                          EQU HIGH(M_DOS_USR_FCB4) ; 1C 08
+DOS_021_USR_FCB5                          EQU HIGH(M_DOS_USR_FCB5) ; 1D 09
+DOS_021_USR_FCB6                          EQU HIGH(M_DOS_USR_FCB6) ; 1E 10
+DOS_021_USR_FCB7                          EQU HIGH(M_DOS_USR_FCB7) ; 1F 11
+DOS_021_USR_FCB8                          EQU HIGH(M_DOS_USR_FCB8) ; 20 12
+DOS_021_USR_FCB9                          EQU HIGH(M_DOS_USR_FCB9) ; 21 13
+;--
+DOS_021_MAX_USER_FCB                      EQU 13
+DOS_021_MAX_BUFFER_SIZE_SECTORS           EQU 9
+;--
+DOS_021_IO_READ                           EQU $04
+DOS_021_IO_WRITE                          EQU $05
+;--
+DOS_021_NOT_MOUNTED                       EQU $00
+DOS_021_MOUNTED                           EQU $01
+;--
+DOS_021_FILE_NOT_OPENED                   EQU $00
+DOS_021_FILE_OPENED                       EQU $FF
+;--
+DOS_021_FILE_CLOSED                       EQU $00
+DOS_021_FILE_OPEN_READ                    EQU $80
+DOS_021_FILE_OPEN_WRITE                   EQU $40
+DOS_021_FILE_OPEN_RST_WRITE               EQU $48
+DOS_021_FILE_OPEN_DYN_READ                EQU $90
+DOS_021_FILE_OPEN_DYN_WRITE               EQU $50 
+DOS_021_FILE_OPEN_DYN_RST_WRITE           EQU $58
+DOS_021_FILE_OPEN_SEQ_READ                EQU $A0
+DOS_021_FILE_OPEN_SEQ_WRITE               EQU $60
+DOS_021_FILE_OPEN_SEQ_RST_WRITE           EQU $68
+DOS_021_FILE_BAD_MODE_CODE                EQU $C8
+;--
+DOS_021_OMB_READ                          EQU %10000000
+DOS_021_OMB_WRITE                         EQU %01000000
+DOS_021_OMB_SEQ                           EQU %00100000
+DOS_021_OMB_DYNAMIC                       EQU %00010000
+DOS_021_OMB_RESET                         EQU %00001000
+DOS_021_OMB_APPEND                        EQU %00000100
+;--
+DOS_021_FILE_MUST_EXIST                   EQU $0D
+DOS_021_FILE_MUST_NOT_EXIST               EQU $02
+;--
+DOS_021_MAX_MASS_ALLOC1                   EQU $0B
+DOS_021_MAX_MASS_ALLOC2                   EQU $3A
+DOS_021_MAX_MASS_ALLOC3                   EQU $00
+DOS_021_MAX_SINGLE_ALLOC                  EQU 9
+DOS_021_ALLOC_MASS                        EQU $01
+DOS_021_ALLOC_SINGLE                      EQU $02
+;--
+DOS_021_FATM_CREATE                       EQU $00
+DOS_021_FATM_OPEN                         EQU $01
+DOS_021_FATM_EXTEND                       EQU $02
+;--
+DOS_021_FILE_NAME_SIZE                    EQU $10
+;--
+DOS_021_ITEM_NOT_FOUND                    EQU $FF
+;--
+DOS_021_FCB_FAT_OFFSET_SIZE               EQU $09
+;--
+DOS_021_DIR_BUFFER_0                      EQU $00
+DOS_021_DIR_BUFFER_1                      EQU $01
+;--
+DOS_021_SEQ_MODE_RAW                      EQU 'R'
+DOS_021_SEQ_MODE_DELIMITED                EQU 'D'
+
+;
+;-----------------------------------------------------------
+; UNITDIR STRUCTURE
+;
+DOS_021_UDR_FUNCTION_CD                   EQU $0000
+DOS_021_UDR_STATUS_CD                     EQU $0001
+;--
+DOS_021_UDR_FIRST_DIR_LBA1                EQU $0002
+DOS_021_UDR_FIRST_DIR_LBA2                EQU $0003
+DOS_021_UDR_NEXT_DIR_LBA1                 EQU $0004
+DOS_021_UDR_NEXT_DIR_LBA2                 EQU $0005
+DOS_021_UDR_PARENT_DIR_LBA1               EQU $0006
+DOS_021_UDR_PARENT_DIR_LBA2               EQU $0007
+DOS_021_UDR_CURRENT_DIR_LBA1              EQU $0008
+DOS_021_UDR_CURRENT_DIR_LBA2              EQU $0009
+;--
+DOS_021_UDR_UNIT                          EQU $000A
+DOS_021_UDR_MAT_BUF_P                     EQU $000B
+DOS_021_UDR_MAT_BUF_H                     EQU $000C
+DOS_021_UDR_MAT_BUF_S                     EQU $000D
+DOS_021_UDR_MOUNTED                       EQU $000E
+DOS_021_UDR_FCB                           EQU $000F
+DOS_021_UDR_FILE_NAME                     EQU $0010
+DOS_021_UDR_OPEN_MODE                     EQU $0023
+DOS_021_UDR_ALLOC_REQ1                    EQU $0024
+DOS_021_UDR_ALLOC_REQ2                    EQU $0025
+DOS_021_UDR_ALLOC_REQ3                    EQU $0026
+DOS_021_UDR_DATA1_ARG_P                   EQU $0027
+DOS_021_UDR_DATA1_ARG_H                   EQU $0028
+DOS_021_UDR_DATA1_ARG_S                   EQU $0029
+DOS_021_UDR_FREE1                         EQU $002A
+DOS_021_UDR_FREE2                         EQU $002B
+DOS_021_UDR_USED1                         EQU $002C
+DOS_021_UDR_USED2                         EQU $002D
+;-- DIRECTORY SCAN INFO
+DOS_021_UDR_DIR_SCAN_MODE                 EQU $002E
+DOS_021_UDR_DIR_BUF_NBR                   EQU $002F
+DOS_021_UDR_DIR_SECTORS                   EQU $0030
+DOS_021_UDR_DIR_SLOTS_PARSED              EQU $0031
+DOS_021_UDR_DIR_SLOTS_EMPTY               EQU $0032
+DOS_021_UDR_DIR_SLOTS_DIR                 EQU $0033
+DOS_021_UDR_DIR_FES_FIRST_LBA1            EQU $0034
+DOS_021_UDR_DIR_FES_FIRST_LBA2            EQU $0035
+DOS_021_UDR_DIR_FES_LBA1                  EQU $0036
+DOS_021_UDR_DIR_FES_LBA2                  EQU $0037
+DOS_021_UDR_DIR_FES_SLOT                  EQU $0038
+DOS_021_UDR_DIR_FND_FIRST_LBA1            EQU $0039
+DOS_021_UDR_DIR_FND_FIRST_LBA2            EQU $003A
+DOS_021_UDR_DIR_FND_LBA1                  EQU $003B
+DOS_021_UDR_DIR_FND_LBA2                  EQU $003C
+DOS_021_UDR_DIR_FND_SLOT                  EQU $003D
+DOS_021_UDR_DIR_FND_FILE_TYPE             EQU $003E
+DOS_021_UDR_DIR_FND_FAT_LBA1              EQU $003F
+DOS_021_UDR_DIR_FND_FAT_LBA2              EQU $0040
+DOS_021_UDR_DIR_FND_TOT_SECT1             EQU $0041
+DOS_021_UDR_DIR_FND_TOT_SECT2             EQU $0042
+DOS_021_UDR_DIR_FND_TOT_SECT3             EQU $0043
+DOS_021_UDR_DIR_FND_TOTAL_FAT             EQU $0044
+DOS_021_UDR_DIR_FND_LOAD_P                EQU $0045
+DOS_021_UDR_DIR_FND_LOAD_H                EQU $0046
+DOS_021_UDR_DIR_FND_LOAD_L                EQU $0047
+DOS_021_UDR_DIR_FND_ENTRY_H               EQU $0048
+DOS_021_UDR_DIR_FND_ENTRY_L               EQU $0049
+DOS_021_UDR_DIR_FND_EOF_LBA1              EQU $004A
+DOS_021_UDR_DIR_FND_EOF_LBA2              EQU $004B
+DOS_021_UDR_DIR_FND_EOF_H                 EQU $004C
+DOS_021_UDR_DIR_FND_EOF_L                 EQU $004D
+DOS_021_UDR_DIR_STOP_SCAN                 EQU $004E
+;-- ALLOC ROUTINE INTERFACE
+DOS_021_UDR_ALLOC_SGL_REQ                 EQU $004F
+DOS_021_UDR_ALLOC_SGL_REQ_LBA1            EQU $0050
+DOS_021_UDR_ALLOC_SGL_REQ_LBA2            EQU $0051
+DOS_021_UDR_ALLOC_528_REQ                 EQU $0052
+DOS_021_UDR_ALLOC_528_MH1                 EQU $0053
+DOS_021_UDR_ALLOC_528_MH2                 EQU $0054
+DOS_021_UDR_ALLOC_528_MB1                 EQU $0055
+DOS_021_UDR_ALLOC_528_MB2                 EQU $0056
+DOS_021_UDR_ALLOC_530_C                   EQU $0057
+DOS_021_UDR_ALLOC_530_H                   EQU $0058
+DOS_021_UDR_ALLOC_530_S                   EQU $0059
+DOS_021_UDR_ALLOC_530_LBA1                EQU $005A
+DOS_021_UDR_ALLOC_530_LBA2                EQU $005B
+DOS_021_UDR_ALLOC_530_SPV_W1              EQU $005C
+;--FAT ALLOC WORK AREAS
+DOS_021_UDR_ALLOC_TOT_SECS1               EQU $005E
+DOS_021_UDR_ALLOC_TOT_SECS2               EQU $005F
+DOS_021_UDR_FAT_HIGH_OFFSET1              EQU $0060
+DOS_021_UDR_FAT_HIGH_OFFSET2              EQU $0061
+DOS_021_UDR_FAT_HIGH_OFFSET3              EQU $0062
+DOS_021_UDR_FAT_OFFSET_INDEX              EQU $0063
+DOS_021_UDR_FAT_CURRENT_SECTORS           EQU $0064
+DOS_021_UDR_FAT_CURRENT_BYTES1            EQU $0065
+DOS_021_UDR_FAT_CURRENT_BYTES2            EQU $0066
+DOS_021_UDR_FAT_SLOT_NBR                  EQU $0067
+DOS_021_UDR_FAT_CURRENT_LBA1              EQU $0068
+DOS_021_UDR_FAT_CURRENT_LBA2              EQU $0069
+;--580 ROUTINE WORK AREAS
+DOS_021_UDR_580_OFFSET_INDEX              EQU $006A
+DOS_021_UDR_580_OFFSET_LBA1               EQU $006B
+DOS_021_UDR_580_OFFSET_LBA2               EQU $006C
+DOS_021_UDR_580_TOT_SECT1                 EQU $006D
+DOS_021_UDR_580_TOT_SECT2                 EQU $006E
+DOS_021_UDR_580_SSN1                      EQU $006F
+DOS_021_UDR_580_SSN2                      EQU $0070
+DOS_021_UDR_580_ESN1                      EQU $0071
+DOS_021_UDR_580_ESN2                      EQU $0072
+DOS_021_UDR_580_TOT_FAT_BYTES1            EQU $0073
+DOS_021_UDR_580_TOT_FAT_BYTES2            EQU $0074
+DOS_021_UDR_580_TOT_FAT_BYTES3            EQU $0075
+DOS_021_UDR_580_ACM_TOT_SECT1             EQU $0076
+DOS_021_UDR_580_ACM_TOT_SECT2             EQU $0077
+DOS_021_UDR_580_ACM_TOT_BYTES1            EQU $0078
+DOS_021_UDR_580_ACM_TOT_BYTES2            EQU $0079
+DOS_021_UDR_580_ACM_TOT_BYTES3            EQU $007A
+;--SHELL STORAGE ITEMS
+DOS_021_UDR_SHL_CWD_PARENT_LBA1           EQU $0100
+DOS_021_UDR_SHL_CWD_PARENT_LBA2           EQU $0101
+DOS_021_UDR_SHL_CWD_FIRST_LBA1            EQU $0102
+DOS_021_UDR_SHL_CWD_FIRST_LBA2            EQU $0103
+DOS_021_UDR_SHL_CWD_CURR_LBA1             EQU $0104
+DOS_021_UDR_SHL_CWD_CURR_LBA2             EQU $0105
+DOS_021_UDR_SHL_PP_PARENT_LBA1            EQU $0106
+DOS_021_UDR_SHL_PP_PARENT_LBA2            EQU $0107
+DOS_021_UDR_SHL_PP_FIRST_LBA1             EQU $0108
+DOS_021_UDR_SHL_PP_FIRST_LBA2             EQU $0109
+DOS_021_UDR_SHL_PP_CURR_LBA1              EQU $010A
+DOS_021_UDR_SHL_PP_CURR_LBA2              EQU $010B
+;--
+DOS_021_UDR_PATH_DISPLAY                  EQU $0200
+;
+;-----------------------------------------------------------
+; FCB STRUCTURE
+;
+DOS_021_FCB_FUNCTION_CD                   EQU $00
+DOS_021_FCB_STATUS_CD                     EQU $01
+DOS_021_FCB_UNIT                          EQU $02
+DOS_021_FCB_LBA1                          EQU $03
+DOS_021_FCB_LBA2                          EQU $04
+DOS_021_FCB_SC                            EQU $05
+DOS_021_FCB_ID                            EQU $06
+DOS_021_FCB_UDR_ID                        EQU $07
+DOS_021_FCB_SEEK_ADDR1                    EQU $08
+DOS_021_FCB_SEEK_ADDR2                    EQU $09
+DOS_021_FCB_SEEK_ADDR3                    EQU $0A
+DOS_021_FCB_SEEK_LBA1                     EQU $0B
+DOS_021_FCB_SEEK_LBA2                     EQU $0C
+DOS_021_FCB_OPEN_MODE                     EQU $0D
+DOS_021_FCB_APP_BUF_P                     EQU $0E
+DOS_021_FCB_APP_BUF_H                     EQU $0F
+DOS_021_FCB_APP_BUF_L                     EQU $10
+DOS_021_FCB_APP_IO_LEN1                   EQU $11
+DOS_021_FCB_APP_IO_LEN2                   EQU $12
+DOS_021_FCB_SEQ_DELIMITER                 EQU $13
+DOS_021_FCB_EXTEND_SC                     EQU $14
+;--DIRECTORY DETAILS
+DOS_021_FCB_FILE_TYPE                     EQU $15
+DOS_021_FCB_DIRECTORY_LBA1                EQU $16
+DOS_021_FCB_DIRECTORY_LBA2                EQU $17
+DOS_021_FCB_DIRECTORY_SLOT                EQU $18
+DOS_021_FCB_FIRST_FAT_LBA1                EQU $19
+DOS_021_FCB_FIRST_FAT_LBA2                EQU $1A
+DOS_021_FCB_TOTAL_SECTOR1                 EQU $1B
+DOS_021_FCB_TOTAL_SECTOR2                 EQU $1C
+DOS_021_FCB_TOTAL_SECTOR3                 EQU $1D
+DOS_021_FCB_TOTAL_FAT                     EQU $1E
+DOS_021_FCB_LOAD_P                        EQU $1F
+DOS_021_FCB_LOAD_H                        EQU $20
+DOS_021_FCB_LOAD_L                        EQU $21
+DOS_021_FCB_ENTRY_H                       EQU $22
+DOS_021_FCB_ENTRY_L                       EQU $23
+DOS_021_FCB_EOF_LBA1                      EQU $24
+DOS_021_FCB_EOF_LBA2                      EQU $25
+DOS_021_FCB_EOF_OFFSET1                   EQU $26
+DOS_021_FCB_EOF_OFFSET2                   EQU $27
+DOS_021_FCB_OLD_DIR_LBA1                  EQU $28
+DOS_021_FCB_OLD_DIR_LBA2                  EQU $29
+DOS_021_FCB_OLD_DIR_SLOT                  EQU $2A
+DOS_021_FCB_OLD_FIRST_FAT_LBA1            EQU $2B
+DOS_021_FCB_OLD_FIRST_FAT_LBA2            EQU $2C
+DOS_021_FCB_OLD_TOTAL_FAT                 EQU $2D
+DOS_021_FCB_DIR_SLOT_DIRTY                EQU $2E
+;--FAT OFFSET RANGES
+DOS_021_FCB_FAT_1_OFF_LBA                 EQU $2F
+DOS_021_FCB_FAT_1_OFF_SSN                 EQU $31
+DOS_021_FCB_FAT_1_OFF_ESN                 EQU $33
+DOS_021_FCB_FAT_1_LAST_SLOT               EQU $35
+DOS_021_FCB_FAT_1_LAST_RLSNB              EQU $36
+;--
+DOS_021_FCB_FAT_2_OFF_LBA                 EQU $38
+DOS_021_FCB_FAT_2_OFF_SSN                 EQU $3A
+DOS_021_FCB_FAT_2_OFF_ESN                 EQU $3C
+DOS_021_FCB_FAT_2_LAST_SLOT               EQU $3E
+DOS_021_FCB_FAT_2_LAST_RLSNB              EQU $3F
+;--
+DOS_021_FCB_FAT_3_OFF_LBA                 EQU $41
+DOS_021_FCB_FAT_3_OFF_SSN                 EQU $43
+DOS_021_FCB_FAT_3_OFF_ESN                 EQU $45
+DOS_021_FCB_FAT_3_LAST_SLOT               EQU $47
+DOS_021_FCB_FAT_3_LAST_RLSNB              EQU $48
+;--
+DOS_021_FCB_FAT_4_OFF_LBA                 EQU $4A
+DOS_021_FCB_FAT_4_OFF_SSN                 EQU $4C
+DOS_021_FCB_FAT_4_OFF_ESN                 EQU $4E
+DOS_021_FCB_FAT_4_LAST_SLOT               EQU $50
+DOS_021_FCB_FAT_4_LAST_RLSNB              EQU $51
+;--IO BUFFER INFORMATION
+DOS_021_FCB_BUFFER_SIZE_SECTORS           EQU $53
+DOS_021_FCB_BUFFER_P                      EQU $54
+DOS_021_FCB_BUFFER_H                      EQU $55
+DOS_021_FCB_BUFFER_L                      EQU $56
+DOS_021_FCB_BUFFER_PTR_H                  EQU $57
+DOS_021_FCB_BUFFER_PTR_L                  EQU $58
+DOS_021_FCB_BUFFER_AVAIL1                 EQU $59
+DOS_021_FCB_BUFFER_AVAIL2                 EQU $5A
+DOS_021_FCB_BM_LBA_FIRST1                 EQU $5B
+DOS_021_FCB_BM_LBA_FIRST2                 EQU $5C
+DOS_021_FCB_BM_LBA_LAST1                  EQU $5D
+DOS_021_FCB_BM_LBA_LAST2                  EQU $5E
+DOS_021_FCB_BM_LAST_FILL_SC               EQU $5F
+DOS_021_FCB_BM_COPYAMT1                   EQU $60
+DOS_021_FCB_BM_COPYAMT2                   EQU $61
+DOS_021_FCB_BM_DIRTY                      EQU $62
+DOS_021_FCB_BM_EOF                        EQU $63
+;--FAT VALUES
+DOS_021_FCB_FAT_CURRENT_LBA1              EQU $64
+DOS_021_FCB_FAT_CURRENT_LBA2              EQU $65
+DOS_021_FCB_FAT_BUFFER_P                  EQU $66
+DOS_021_FCB_FAT_BUFFER_H                  EQU $67
+DOS_021_FCB_FAT_BUFFER_L                  EQU $68
+;--DYNAMIC BUFFER RANGING
+DOS_021_FCB_RNG_LAST_SEEK_LSN1            EQU $69
+DOS_021_FCB_RNG_LAST_SEEK_LSN2            EQU $6A
+DOS_021_FCB_RNG_LSN1                      EQU $6B
+DOS_021_FCB_RNG_LSN2                      EQU $6C
+DOS_021_FCB_RNG_SC_REQ                    EQU $6D
+DOS_021_FCB_RNG_SC_OBTAINED               EQU $6E
+DOS_021_FCB_RNG_SC_NEEDED                 EQU $6F
+DOS_021_FCB_RNG_SHORT_CIRCUIT             EQU $70
+DOS_021_FCB_RNG_JUMP_TO_SLOT              EQU $71
+;--
+DOS_021_FCB_RNG_CURR_SLOT                 EQU $72
+DOS_021_FCB_RNG_MAX_SLOT                  EQU $73
+DOS_021_FCB_RNG_RLSNB1                    EQU $74
+DOS_021_FCB_RNG_RLSNB2                    EQU $75
+DOS_021_FCB_RNG_RLSNE1                    EQU $76
+DOS_021_FCB_RNG_RLSNE2                    EQU $77
+DOS_021_FCB_RNG_RLSNNB1                   EQU $78
+DOS_021_FCB_RNG_RLSNNB2                   EQU $79
+DOS_021_FCB_RNG_SLOT_LBA1                 EQU $7A
+DOS_021_FCB_RNG_SLOT_LBA2                 EQU $7B
+DOS_021_FCB_RNG_SLOT_SC                   EQU $7C
+DOS_021_FCB_RNG_SECT_OFFSET1              EQU $7D
+DOS_021_FCB_RNG_SECT_OFFSET2              EQU $7E
+DOS_021_FCB_RNG_LBA_TARGET1               EQU $7F
+DOS_021_FCB_RNG_LBA_TARGET2               EQU $80
+DOS_021_FCB_RNG_SECT_AVAIL                EQU $81
+DOS_021_FCB_RNG_SC_GRABBED                EQU $82
+;--DYNAMIC BUFFER STORAGE
+DOS_021_FCB_DBS_LAST_CELL                 EQU $83
+DOS_021_FCB_DBS1_LBA1                     EQU $84
+DOS_021_FCB_DBS1_LBA2                     EQU $85
+DOS_021_FCB_DBS1_SC                       EQU $86
+DOS_021_FCB_DBS2_LBA1                     EQU $87
+DOS_021_FCB_DBS2_LBA2                     EQU $88
+DOS_021_FCB_DBS2_SC                       EQU $89
+DOS_021_FCB_DBS3_LBA1                     EQU $8A
+DOS_021_FCB_DBS3_LBA2                     EQU $8B
+DOS_021_FCB_DBS3_SC                       EQU $8C
+DOS_021_FCB_DBS4_LBA1                     EQU $8D
+DOS_021_FCB_DBS4_LBA2                     EQU $8E
+DOS_021_FCB_DBS4_SC                       EQU $8F
+DOS_021_FCB_DBS5_LBA1                     EQU $90
+DOS_021_FCB_DBS5_LBA2                     EQU $91
+DOS_021_FCB_DBS5_SC                       EQU $92
+DOS_021_FCB_DBS6_LBA1                     EQU $93
+DOS_021_FCB_DBS6_LBA2                     EQU $94
+DOS_021_FCB_DBS6_SC                       EQU $95
+DOS_021_FCB_DBS7_LBA1                     EQU $96
+DOS_021_FCB_DBS7_LBA2                     EQU $97
+DOS_021_FCB_DBS7_SC                       EQU $98
+DOS_021_FCB_DBS8_LBA1                     EQU $99
+DOS_021_FCB_DBS8_LBA2                     EQU $9A
+DOS_021_FCB_DBS8_SC                       EQU $9B
+DOS_021_FCB_DBS9_LBA1                     EQU $9C
+DOS_021_FCB_DBS9_LBA2                     EQU $9D
+DOS_021_FCB_DBS9_SC                       EQU $9E
+;--READ/WRITE BINARY VALUES
+DOS_021_FCB_RWB_DMA_ADDR_P                EQU $9F
+DOS_021_FCB_RWB_DMA_ADDR_H                EQU $A0
+DOS_021_FCB_RWB_DMA_ADDR_L                EQU $A1
+DOS_021_FCB_RWB_SC                        EQU $A2
+DOS_021_FCB_RWB_TOT_BYTES1                EQU $A3
+DOS_021_FCB_RWB_TOT_BYTES2                EQU $A4
+;
+;-----------------------------------------------------------
+; MEDIA ALLOCATION TABLE (MAT) OFFSETS
+;
+; MAT SECTOR CONTAINS 2 ENTRIES.
+; EACH ENTRY OCCUPIES 160 BYTES.
+; 80 TRACKS PER SIDE * 2 BYTES FOR SECTOR BITMAPS
+; EACH ENTRY IS PADDED TO THE RIGHT BY 96 BYTES
+; 
+; LAST 31 BYTES USED FOR
+; DISK LABEL
+;
+DOS_021_MAT_ENTRY_SIZE                    EQU 160
+;--
+DOS_021_MAT_END_BYTE_BLOCK                EQU $A0
+;--
+DOS_021_MAT_SIDE_0                        EQU $0000
+DOS_021_MAT_SIDE_0_PAD                    EQU $00A0
+DOS_021_MAT_SIDE_1                        EQU $0100
+DOS_021_MAT_SIDE_1_PAD                    EQU $01A0
+;--
+DOS_021_MAT_WATERMARK_V                   EQU $01DF
+DOS_021_MAT_WATERMARK_9                   EQU $01E0
+;--
+DOS_021_MAT_DISK_LABEL                    EQU $01E1
+DOS_021_MAT_DISK_LABEL_NUL                EQU $01FF
+
+;-----------------------------------------------------------
+; DIRECTORY TABLE VALUES (DIR) OFFSETS
+;
+; DIR SECTOR CONTAINS UP TO 15 ENTRIES.
+; EACH ENTRY OCCUPIES 32 BYTES.
+;
+; LAST 32 BYTES USED FOR
+; NEXT DIR TABLE SECTOR IN CHAIN
+; PARENT DIR TABLE SECTOR (IF APPLICABLE)
+;
+DOS_021_DIR_ENTRY_SIZE                    EQU 32 ; $20
+DOS_021_DIR_SLOTS_PER_SECTOR              EQU 15 ; $0F
+;--
+DOS_021_DIR_FILE_NAME                     EQU $00
+DOS_021_DIR_FILE_TYPE                     EQU $10
+DOS_021_DIR_FAT_LBA1                      EQU $11
+DOS_021_DIR_FAT_LBA2                      EQU $12
+DOS_021_DIR_TOT_SECT1                     EQU $13
+DOS_021_DIR_TOT_SECT2                     EQU $14
+DOS_021_DIR_TOT_SECT3                     EQU $15
+DOS_021_DIR_FAT_SECTORS                   EQU $16
+DOS_021_DIR_LOAD_P                        EQU $17
+DOS_021_DIR_LOAD_H                        EQU $18
+DOS_021_DIR_LOAD_L                        EQU $19
+DOS_021_DIR_ENTRY_H                       EQU $1A
+DOS_021_DIR_ENTRY_L                       EQU $1B
+DOS_021_DIR_EOF_LBA1                      EQU $1C
+DOS_021_DIR_EOF_LBA2                      EQU $1D
+DOS_021_DIR_EOF_H                         EQU $1E
+DOS_021_DIR_EOF_L                         EQU $1F
+;--                                                 
+DOS_021_DIR_WATERMARK_D                   EQU $01F0
+DOS_021_DIR_WATERMARK_I                   EQU $01F1
+DOS_021_DIR_WATERMARK_R                   EQU $01F2
+DOS_021_DIR_WATERMARK_V                   EQU $01F3
+DOS_021_DIR_WATERMARK_9                   EQU $01F4
+;--
+DOS_021_DIR_FIRST_DIR_LBA1                EQU $01FA
+DOS_021_DIR_FIRST_DIR_LBA2                EQU $01FB
+DOS_021_DIR_NEXT_DIR_LBA1                 EQU $01FC
+DOS_021_DIR_NEXT_DIR_LBA2                 EQU $01FD
+DOS_021_DIR_PARENT_LBA1                   EQU $01FE
+DOS_021_DIR_PARENT_LBA2                   EQU $01FF
+
+;-----------------------------------------------------------
+; FILE ALLOCATION TABLE (FAT) OFFSETS
+;
+; FAT SECTOR CONTAINS UP TO 124 ENTRIES.
+; EACH ENTRY OCCUPIES 4 BYTES.
+; UP TO TOTAL OF 124 * 9 = 1116 SECTORS
+; 
+; LAST 16 BYTES USED FOR
+; WATERMARK AND
+; FAT TABLE MANAGEMENT
+; NEXT FAT TABLE SECTOR IN CHAIN
+;
+DOS_021_FAT_ENTRY_SIZE                    EQU 4
+DOS_021_FAT_MAX_ENTRIES                   EQU 124
+;--
+DOS_021_FAT_LBA1                          EQU $00
+DOS_021_FAT_LBA2                          EQU $01
+DOS_021_FAT_SC                            EQU $02
+DOS_021_FAT_FILLER                        EQU $03
+;--
+DOS_021_FAT_WATERMARK_F                   EQU $01F0
+DOS_021_FAT_WATERMARK_A                   EQU $01F1
+DOS_021_FAT_WATERMARK_T                   EQU $01F2
+DOS_021_FAT_WATERMARK_V                   EQU $01F3
+DOS_021_FAT_WATERMARK_9                   EQU $01F4
+;--
+DOS_021_FAT_LAST_ENTRY                    EQU $01FD
+DOS_021_FAT_NEXT_FAT_LBA1                 EQU $01FE
+DOS_021_FAT_NEXT_FAT_LBA2                 EQU $01FF
+
+
+; ----------------------------------------------------------
+; PARSE PATH STORAGE OFFSETS
+;
+DOS_021_PPA_RETURN_CD                     EQU $00
+DOS_021_PPA_UNIT                          EQU $01
+DOS_021_PPA_TOTAL_ITEMS                   EQU $02
+DOS_021_PPA_CURRENT_ITEM                  EQU $03
+DOS_021_PPA_LAST_ITEM                     EQU $04
+DOS_021_PPA_NEXT_PARSE_START              EQU $07
+DOS_021_PPA_FIRST_ITEM                    EQU $0A
+
+DOS_021_PPA_OK                            EQU $00
+DOS_021_PPA_BAD_UNIT                      EQU $01
+DOS_021_PPA_INV_PATH_FILENM               EQU $02

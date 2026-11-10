@@ -1,0 +1,201 @@
+01/18/2024
+
+testing wbf with 1000 bytes
+the first and only allocation shows only 1
+sector allocated when it should be 8.
+The number of 128 byte blocks is 
+88 - it should be 20.
+
+total number of sectors showing in the 
+directory entry is 10.  
+it should be
+1 FAT + 8 DATA = 9 SECTORS.
+
+
+SC U1
+
+CURRENT PATH: U01:/
+
+SC DIR
+
+DIRECTORY LISTING
+---------------------------------------
+U01:/
+---------------------------------------
+FILE NAME            TYP SCTRS FAT/SECT
+-------------------- --- ----- --------
+---------------------------------------
+2 SECTORS IN USE.
+1438 SECTORS FREE.
+---------------------------------------
+
+SC WNF 01,0000,1000,1,TEST1.DAT
+
+
+SC WBF 01,0000,1000,1,TEST1.DAT
+
+300 : PATH VALID, FILE DOES NOT EXIST.
+650: ENTRY.
+655: ENTRY.
+655 MAT IO: 00
+655: EXIT.
+610: ENTRY.
+610: DOS_020_ALLOC_SECTORS OK.
+610: EXIT.
+655: ENTRY.
+655 MAT IO: 01
+655: EXIT.
+650: EXIT.
+300 : FAT SECTOR ALLOCATED.
+300 : DIRECTORY SECTOR READ.
+300 : DIRECTORY SECTOR WRITTEN.
+635: ENTRY.
+655: ENTRY.
+655 MAT IO: 00
+655: EXIT.
+635: BEGINNING BTW: 1000
+625: ENTRY.
+625: GET ALLOCATION.
+625: SECTOR ALLOCATION:08
+610: ENTRY.
+610: DOS_020_ALLOC_SECTORS OK.
+610: EXIT.
+625: 520_ALLOC_SECTOR OK.
+625: EXIT.
+655: ENTRY.
+655 MAT IO: 01
+655: EXIT.
+600: ENTRY.
+600 FAT IO: 01
+600: EXIT.
+635: EXIT.
+300 : MASS ALLOCATION OK
+300 : ABOUT TO CALL INIT FAT WALK
+C-H-S : 00-00-03
+640: ENTRY.
+600: ENTRY.
+600 FAT IO: 00
+600: EXIT.
+640: EXIT.
+300 : INIT FAT WALK OK
+300 : STARTING ADDRESS:0000
+645: ENTRY.
+645: PERFORMING TEST 1
+645: INIT LCV = 00
+645: FAT SLOT INCREMENTED TO 01
+645: BUFFER PTR SET TO D600
+645: LOOP FAT SLOTS
+645: LOOP FAT SLOTS EXITED.  BUFFER = D600
+645: EXIT.
+300 : WALK FAT GAVE A SECTOR:
+ALLOC REQ : 08
+C-H-S     : 00-00-04
+300 : ABOUT TO WRITE DATA SECTORS.
+
+DD
+
+
+********************************************************************************
+DUMP OF LAST IOCB CAPTURED
+--------------------------
+IOCB ADDRESS: 00-D400
+
+STATUS: 05
+
+SYSMAT: 00-D000
+SYSDRT: 00-D200
+SYSDAT: 00-0000
+
+DOS FUNCTION:   06
+UNIT:           01
+CYLINDER:       00
+HEAD:           00
+SECTOR:         04
+SECTOR COUNT:   08
+
+LL UNIT:          01
+LL CYLINDER:      00
+LL HEAD:          00
+LL SECTOR:        04
+LL SECTOR COUNT:  08
+LL DMA COUNT:     20
+LL EOT:           0B
+LL DMA ADDRESS:   01-0000
+LL CMD:           08
+LL CUR STEP:      04
+LL CMD ACT:       00
+LL ERROR FLAG:    01
+LL ERROR CODE:    0A
+LL LAST STEP:     04
+LL CMD BYTES:     0B
+LL EXP RES BYTES: 07
+LL EXP RES PAT:   01
+LL ACT RES BYTES: 07
+
+COMMAND BLOCK BYTES FOLLOW:
+---------------------------
+0A
+20
+45
+01
+00
+00
+04
+02
+0B
+1B
+FF
+
+RESULT DIAGNOSTIC DETAIL:
+-------------------------
+(DOS):FDC MS:   (D0)  RQM:1 DIO:1 EXM:0 CB :1 D3B:0 D2B:0 D1B:0 D0B:0
+(DOS):FDC R0:   (41)  IC1:0 IC0:1 SE :0 EC :0 NR :0 HD :0 US1:0 US0:1
+(DOS):FDC R1:   (04)  EN :0 XXX:0 DED:0 OR :0 XXX:0 ND :1 NW :0 MA :0
+(DOS):FDC R2:   (00)  XXX:0 CM :0 DD :0 WC :0 SH :0 SN :0 DC :0 MD :0
+(DOS):FDC GN:   (00)  BT7:0 BT6:0 BT5:0 BT4:0 BT3:0 BT2:0 BT1:0 BT0:0
+(DOS):FDC GN:   (00)  BT7:0 BT6:0 BT5:0 BT4:0 BT3:0 BT2:0 BT1:0 BT0:0
+(DOS):FDC GN:   (0A)  BT7:0 BT6:0 BT5:0 BT4:0 BT3:1 BT2:0 BT1:1 BT0:0
+(DOS):FDC GN:   (02)  BT7:0 BT6:0 BT5:0 BT4:0 BT3:0 BT2:0 BT1:1 BT0:0
+
+>
+
+DM 00,D600,D7FF
+
+ADDR  00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
+----  -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+D600: 08 00 00 04 00 00 10 00 20 10 00 00 00 00 00 00  ........ .......
+D610: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D620: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D630: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D640: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D650: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D660: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D670: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D690: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D6A0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D6B0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D6C0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D6D0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D6E0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D6F0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+
+ADDR  00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
+----  -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+D700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D710: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D720: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D730: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D740: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D750: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D760: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D770: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D780: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D790: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D7A0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D7B0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D7C0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D7D0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D7E0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+D7F0: 46 41 54 56 39 00 00 00 00 00 00 00 00 FF FF FF  FATV9...........
+

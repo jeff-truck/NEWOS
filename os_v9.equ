@@ -1,0 +1,318 @@
+;-----------------------------------------------------------
+; SHELL OPERATING PAGE
+;
+OS_000_MAIN_STACK_PAGE                    EQU $01
+OS_000_MAIN_STACK_REG_PAGE                EQU $20
+
+OS_000_APP_STACK_PAGE                     EQU $01
+OS_000_APP_STACK_REG_PAGE                 EQU $70
+
+OS_000_COMMON_STORAGE_PAGE                EQU $01
+OS_000_COMMON_STORAGE_REG_PAGE            EQU $80
+
+OS_000_MAIN_CODE_PAGE                     EQU $00
+
+OS_000_MAIN_STORAGE_PAGE                  EQU $01
+OS_000_MAIN_STORAGE_START_HIGH            EQU $91
+OS_000_MAIN_STORAGE_START_LOW             EQU $00
+OS_000_MAIN_STORAGE_END_HIGH              EQU $FF
+OS_000_MAIN_STORAGE_END_LOW               EQU $FF
+
+OS_000_SAME_PAGE_AS_CURRENT               EQU $FF
+OS_000_SPAC                               EQU $FF
+
+OS_000_MMU_ARG_R0                         EQU $00
+OS_000_MMU_ARG_R1                         EQU $10
+OS_000_MMU_ARG_R2                         EQU $20
+OS_000_MMU_ARG_R3                         EQU $30
+OS_000_MMU_ARG_R4                         EQU $40
+OS_000_MMU_ARG_R5                         EQU $50
+OS_000_MMU_ARG_R6                         EQU $60
+OS_000_MMU_ARG_R7                         EQU $70
+OS_000_MMU_ARG_R8                         EQU $80
+OS_000_MMU_ARG_R9                         EQU $90
+OS_000_MMU_ARG_R10                        EQU $A0
+OS_000_MMU_ARG_R11                        EQU $B0
+OS_000_MMU_ARG_R12                        EQU $C0
+OS_000_MMU_ARG_R13                        EQU $D0
+OS_000_MMU_ARG_R14                        EQU $E0
+OS_000_MMU_ARG_R15                        EQU $F0
+
+OS_000_MMU_CST_R0                         EQU $F0
+OS_000_MMU_CST_R1                         EQU $F1
+OS_000_MMU_CST_R2                         EQU $F2
+OS_000_MMU_CST_R3                         EQU $F3
+OS_000_MMU_CST_R4                         EQU $F4
+OS_000_MMU_CST_R5                         EQU $F5
+OS_000_MMU_CST_R6                         EQU $F6
+OS_000_MMU_CST_R7                         EQU $F7
+OS_000_MMU_CST_R8                         EQU $F8
+OS_000_MMU_CST_R9                         EQU $F9
+OS_000_MMU_CST_R10                        EQU $FA
+OS_000_MMU_CST_R11                        EQU $FB
+OS_000_MMU_CST_R12                        EQU $FC
+OS_000_MMU_CST_R13                        EQU $FD
+OS_000_MMU_CST_R14                        EQU $FE
+OS_000_MMU_CST_R15                        EQU $FF
+
+OS_000_MMU_PAGE_0                         EQU $00
+OS_000_MMU_PAGE_1                         EQU $01
+OS_000_MMU_PAGE_2                         EQU $02
+OS_000_MMU_PAGE_3                         EQU $03
+OS_000_MMU_PAGE_4                         EQU $04
+OS_000_MMU_PAGE_5                         EQU $05
+OS_000_MMU_PAGE_6                         EQU $06
+OS_000_MMU_PAGE_7                         EQU $07
+OS_000_MMU_PAGE_8                         EQU $08
+OS_000_MMU_PAGE_9                         EQU $09
+OS_000_MMU_PAGE_10                        EQU $0A
+OS_000_MMU_PAGE_11                        EQU $0B
+OS_000_MMU_PAGE_12                        EQU $0C
+OS_000_MMU_PAGE_13                        EQU $0D
+OS_000_MMU_PAGE_14                        EQU $0E  
+OS_000_MMU_PAGE_15                        EQU $0F
+
+
+; ----------------------------------------------------------
+;
+; VT100 RELATED VALUES
+;
+OS_VT100_ESCAPE                           EQU $1B
+OS_VT100_ESCAPE_SEQ                       EQU $1B5B
+OS_VT100_ESCAPE_CHAR                      EQU $1B
+OS_VT100_CRLF                             EQU $0D0A
+OS_VT100_NUL                              EQU $00
+OS_VT100_BELL                             EQU $07
+
+OS_000_DISPLAY_SCROLL_LINES               EQU $3438  ; LINES 1 - 48
+OS_000_DISPLAY_CMD_LINE                   EQU $3439  ; LINE 49
+OS_000_DISPLAY_FEEDBACK                   EQU $3530  ; LINE 50
+
+; MAIN MENU VALIDATION MASKS
+OS_000_004_VALIDATION_MASK_CNT            EQU $0B
+
+; DOS COMMAND VALIDATION MASKS
+OS_000_200_VALIDATION_MASK_CNT            EQU $08
+
+OS_000_COMM_BUFFER_XMODEM_STOP_XFER       EQU $83
+
+OS_000_000_INPUT_BUFFER_SIZE              EQU $50
+
+; ----------------------------------------------------------
+;
+; SYSTEM ROUTINES CALL LABELS 
+;
+OS_000_SEND_STRING                        EQU $00
+OS_000_PRINT_DATA                         EQU $01
+OS_000_USER_DELAY                         EQU $02
+OS_000_SET_COMSTOR_STATUS                 EQU $03
+OS_000_SET_CURSOR                         EQU $04
+OS_000_ZAP_MEMORY                         EQU $05
+OS_000_COPY_MEMORY                        EQU $06
+OS_000_DUMMY1                             EQU $07
+;--
+OS_000_CONV_HEX_DEC_32                    EQU $08
+OS_000_EXTRACT_CONVERT_NBR                EQU $09
+OS_000_PROMPT_ACCEPT_INPUT                EQU $0A
+OS_000_COMPARE_BYTE_SEQUENCE              EQU $0B
+
+;--
+OS_000_EXEC_DOS                           EQU $10
+;--
+OS_000_PARSE_PATH                         EQU $18
+OS_000_PROCESS_PATH                       EQU $19
+;--
+OS_000_ADD16                              EQU $20
+OS_000_SUB16                              EQU $21
+OS_000_DIV16                              EQU $22
+OS_000_MUL16                              EQU $23
+OS_000_CMP16                              EQU $24
+
+OS_000_SAVE_BINARY_FILE                   EQU $30
+OS_000_LOAD_BINARY_FILE                   EQU $31
+OS_000_OPEN_OWR_DYN_FILE                  EQU $32
+OS_000_SEEK_FILE                          EQU $33
+OS_000_WRITE_DYN_FILE                     EQU $34
+OS_000_READ_DYN_FILE                      EQU $35
+OS_000_CLOSE_FILE                         EQU $36
+OS_000_OPEN_RD_DYN_FILE                   EQU $37
+OS_000_ZAP_BUFFER                         EQU $38
+
+
+; OS_000_COMMAND_INPUT                      EQU $00
+; OS_000_ECHO_COMMAND                       EQU $01
+; OS_000_HANDLE_FEEDBACK                    EQU $02
+; OS_000_XFER_COMSTOR_IOCB                  EQU $03
+; OS_000_XFER_IOCB_COMSTOR                  EQU $04
+; OS_000_SET_COMSTOR_PTR                    EQU $05
+; OS_000_SET_COMSTOR_STATUS                 EQU $06
+; OS_000_SEND_STRING                        EQU $07
+; OS_000_EXTRACT_CONVERT_NBR                EQU $09
+; OS_000_VALIDATE_BUFFER                    EQU $0A
+; OS_000_EXEC_DOS                           EQU $0B
+; OS_000_VALIDATE_FILE_NAME                 EQU $0C
+; OS_000_GET_COMSTOR_STATUS                 EQU $0D
+; OS_000_CPY_SRC_TO_TARGET_01               EQU $0E
+; OS_000_SEND_BYTE_AS_ASCII                 EQU $0F
+; OS_000_CONVERT_BYTE_TO_ASCII_WORD         EQU $10
+; OS_000_ADD16                              EQU $11
+; OS_000_SUB16                              EQU $12
+; OS_000_DIV16                              EQU $13
+; OS_000_MUL16                              EQU $14
+; OS_000_SET_CURSOR                         EQU $15
+; OS_000_SET_DISPLAY_ATTRIBUTE              EQU $16
+; OS_000_USER_DELAY                         EQU $17
+; OS_000_ZAP_MEMORY                         EQU $18
+; OS_000_SEND_BYTE                          EQU $19
+; OS_000_DUMMY2                             EQU $1A
+; OS_000_DUMMY1                             EQU $1B
+; OS_000_PRINT_DATA                         EQU $1C
+; OS_000_COMPARE_BYTE_SEQUENCE              EQU $1D
+; OS_000_CONVERT_HEX_DECIMAL                EQU $1E
+; OS_000_DIV32                              EQU $1F
+
+
+; ----------------------------------------------------------
+;
+; SYSTEM MACRO CALL LABELS
+;
+OS_000_SAVE_R11_R14                       EQU $00
+OS_000_RESTORE_R11_R14                    EQU $01
+OS_000_SAVE_R9_R14                        EQU $02
+OS_000_RESTORE_R9_R14                     EQU $03
+OS_000_SAVE_R11_R13                       EQU $04
+OS_000_RESTORE_R11_R13                    EQU $05
+
+; ----------------------------------------------------------
+;
+; SYSTEM INFO & ERROR NUMBERS
+;
+
+OS_000_INFO_OK                            EQU $0000
+OS_000_ERROR_INV_CMD                      EQU $0001
+OS_000_ERROR_INV_ARG                      EQU $0002
+OS_000_INFO_INV_ARG                       EQU $0003
+OS_000_ERROR_INV_ADR                      EQU $0004
+OS_000_ERROR_INV_BYTE_STRING              EQU $0005
+OS_000_INFO_AUTO_POP_CANCEL               EQU $0006
+OS_000_ERROR_INV_ARG_1                    EQU $0007
+OS_000_ERROR_INV_ARG_2                    EQU $0008
+OS_000_ERROR_INV_DISK_LABEL               EQU $0009
+OS_000_ERROR_INV_UHCCS                    EQU $000A
+OS_000_INFO_CMD_RUN                       EQU $000B
+OS_000_ERROR_INV_US_ARG                   EQU $000C
+OS_000_INFO_000_230                       EQU $000D
+OS_000_ERROR_INV_UNIT                     EQU $000E
+OS_000_ERROR_BAD_FORMAT                   EQU $000F
+OS_000_ERROR_BAD_ARGS                     EQU $0010
+OS_000_ERROR_DSK_RD_STR                   EQU $0011
+OS_000_ERROR_INV_DOS_CMD                  EQU $0012
+OS_000_ERROR_INV_FILE_NAME                EQU $0013
+OS_000_ERROR_BAD_OPEN                     EQU $0014
+OS_000_ERROR_BAD_CLOSE                    EQU $0015
+OS_000_ERROR_BAD_WR                       EQU $0016
+OS_000_ERROR_BAD_RD                       EQU $0017
+OS_000_ERROR_FATAL_24                     EQU $0018
+OS_000_ERROR_FATAL_25                     EQU $0019
+OS_000_ERROR_FILE_EXISTS                  EQU $001A
+OS_000_ERROR_BAD_DOS_INIT                 EQU $001B
+OS_000_ERROR_BAD_DOS_RECALIBRATE          EQU $001C
+OS_000_ERROR_BAD_DELETE                   EQU $001D
+OS_000_ERROR_BAD_DRV_INIT                 EQU $001E
+OS_000_ERROR_BAD_DIR_RD                   EQU $001F
+OS_000_INFO_EOF                           EQU $0020
+OS_000_ERROR_DOS                          EQU $0021
+OS_000_INFO_BEG_TRANS                     EQU $0022
+OS_000_INFO_CUR_U_STAT                    EQU $0023
+OS_000_INFO_REQUEST_CANCELLED             EQU $0024
+OS_000_ERROR_INV_SHELL_CMD                EQU $0025
+OS_000_ERROR_DISK_FULL                    EQU $0026
+OS_000_ERROR_DUP_DIR                      EQU $0027
+OS_000_ERROR_PATH_NOT_EXISTS              EQU $0028
+OS_000_ERROR_DIR_NOT_FOUND                EQU $0029
+OS_000_ERROR_DIR_NOT_EMPTY                EQU $002A
+OS_000_ERROR_FILE_NOT_FOUND               EQU $002B
+OS_000_ERROR_NO_DELETE_DIR                EQU $002C
+OS_000_ERROR_NO_DELETE_FILE               EQU $002D
+OS_000_ERROR_INV_PATH_FILENM              EQU $002E
+OS_000_ERROR_INV_FORMATMODE               EQU $002F
+OS_000_ERROR_MOUNT                        EQU $0030
+OS_000_ERROR_LS                           EQU $0031
+OS_000_ERROR_NOT_MOUNTED                  EQU $0032
+OS_000_ERROR_RM                           EQU $0033
+OS_000_ERROR_WBF                          EQU $0034
+OS_000_ERROR_MKDIR                        EQU $0035
+OS_000_ERROR_CD                           EQU $0036
+OS_000_ERROR_MV                           EQU $0037
+OS_000_ERROR_FI                           EQU $0038
+OS_000_ERROR_FI_NOT_DIRECTORY             EQU $0039
+OS_000_ERROR_BUF_SECT_SZ_INV              EQU $003A
+OS_000_ERROR_INV_FCB_NBR                  EQU $003B
+OS_000_ERROR_FILE_NOT_OPEN_DYN            EQU $003C
+OS_000_ERROR_FILE_NOT_DYNAMIC             EQU $003D
+OS_000_ERROR_SEEK_MISS                    EQU $003E
+OS_000_ERROR_INV_ODF_STATUS               EQU $003F
+OS_000_ERROR_BAD_SOURCE                   EQU $0040
+OS_000_ERROR_BAD_TARGET                   EQU $0041
+OS_000_ERROR_CP                           EQU $0042
+OS_000_ERROR_FILE_NOT_OPEN                EQU $0043
+OS_000_ERROR_CF                           EQU $0044
+OS_000_ERROR_RMDIR                        EQU $0045
+OS_000_ERROR_NOT_EXECUTABLE               EQU $0046
+OS_000_ERROR_OPER_NOT_ON_DIR              EQU $0047
+OS_000_ERROR_INV_FILE_SEQ_MODE            EQU $0048
+
+; ----------------------------------------------------------
+;
+; OS CALL SAVE AREA (CSA)
+;
+
+;-- PAGE SETTINGS
+CSA_PAGE_REG0                             EQU $00
+CSA_PAGE_REG1                             EQU $01
+CSA_PAGE_REG2                             EQU $02
+CSA_PAGE_REG3                             EQU $03
+CSA_PAGE_REG4                             EQU $04
+CSA_PAGE_REG5                             EQU $05
+CSA_PAGE_REG6                             EQU $07
+CSA_PAGE_REG7                             EQU $08
+CSA_PAGE_REG8                             EQU $09
+CSA_PAGE_REG9                             EQU $0A
+CSA_PAGE_REG10                            EQU $0B
+CSA_PAGE_REG11                            EQU $0B
+CSA_PAGE_REG12                            EQU $0C
+CSA_PAGE_REG13                            EQU $0D
+CSA_PAGE_REG14                            EQU $0E
+CSA_PAGE_REG15                            EQU $0F
+;-- REGISTER SETTINGS
+CSA_REG0                                  EQU $10
+CSA_REG1                                  EQU $12
+CSA_REG2                                  EQU $14
+CSA_REG3                                  EQU $16
+CSA_REG4                                  EQU $18
+CSA_REG5                                  EQU $1A
+CSA_REG6                                  EQU $1C
+CSA_REG7                                  EQU $1E
+CSA_REG8                                  EQU $20
+CSA_REG9                                  EQU $22
+CSA_REG10                                 EQU $24
+CSA_REG11                                 EQU $26
+CSA_REG12                                 EQU $28
+CSA_REG13                                 EQU $2A
+CSA_REG14                                 EQU $2C
+CSA_REG15                                 EQU $2E
+;-- MISC SETTINGS
+CSA_RETURN_PT_P                           EQU $30
+CSA_RETURN_PT_H                           EQU $31
+CSA_RETURN_PT_L                           EQU $32
+CSA_LAUNCH_ADDR_P                         EQU $33
+CSA_LAUNCH_ADDR_H                         EQU $34
+CSA_LAUNCH_ADDR_L                         EQU $35
+CSA_CALL_DATA_P                           EQU $36
+CSA_CALL_DATA_H                           EQU $37
+CSA_CALL_DATA_L                           EQU $38
+CSA_RETURN_CD                             EQU $39
+
+
+
+; ----------------------------------------------------------

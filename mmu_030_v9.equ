@@ -1,0 +1,24 @@
+; ----------------------------------------------------------
+;
+; MMU EQUATES:
+;
+; ----------------------------------------------------------
+
+; MMU BOARD EQUATES:
+MMU_030_MMUBOARD                EQU 60
+MMU_030_NULARG                  EQU $00
+
+MMU_030_IO_WRITE_REG_PAGE       EQU P4
+MMU_030_IO_ENABLE_MMU           EQU P5
+MMU_030_IO_DISABLE_MMU          EQU P6
+MMU_030_IO_LATCH_REG_PAGE       EQU P7
+
+MMU_030_CALL_SAME_PAGE          EQU $FF
+
+MMU_030_REG09_MASK              EQU $90
+MMU_030_REG10_MASK              EQU $A0
+MMU_030_REG11_MASK              EQU $B0
+MMU_030_REG12_MASK              EQU $C0
+MMU_030_REG13_MASK              EQU $D0
+MMU_030_REG14_MASK              EQU $E0
+MMU_030_REG15_MASK              EQU $F0

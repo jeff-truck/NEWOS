@@ -1,0 +1,10 @@
+  CPU 1802
+
+LOOPA:
+
+  SEQ
+  REQ
+  BR LOOPA
+  
+  
+  END

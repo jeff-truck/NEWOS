@@ -1,0 +1,127 @@
+; ----------------------------------------------------------
+;
+; COMMON STORAGE OFFSETS
+;
+;-- AREA 1
+CST_012_COMMON_STORAGE                    EQU $00
+CST_012_STATUS                            EQU $00
+CST_012_REASON                            EQU $01
+CST_012_ERROR_CD_H                        EQU $02
+CST_012_ERROR_CD_L                        EQU $03
+CST_012_ERROR_DET_MOD                     EQU $04
+CST_012_ERROR_DET_PROC                    EQU $07
+CST_012_PAT_MATCH                         EQU $0B
+CST_012_VALIDATE                          EQU $0C
+CST_012_DOS_SHELL_STORAGE                 EQU $0D
+CST_012_UNUSED_14                         EQU $0E
+CST_012_UNUSED_15                         EQU $0F
+CST_012_INPUT_PARSE_LENGTH                EQU $10
+;-- TEMP STORAGE 1
+CST_012_TS1                               EQU $11
+CST_012_TS2                               EQU $12
+CST_012_TS3                               EQU $13
+CST_012_TS4                               EQU $14
+CST_012_TS5                               EQU $15
+CST_012_TS6                               EQU $16
+CST_012_TS7                               EQU $17
+CST_012_TS8                               EQU $18
+CST_012_TS9                               EQU $19
+CST_012_TS10                              EQU $1A
+;-- DISPLAY VALUES
+CST_012_LINE                              EQU $1B
+CST_012_COL                               EQU $1C
+;-- DOS INTERFACE AREA
+CST_012_DOS_U                             EQU $1D
+CST_012_DOS_C                             EQU $1E
+CST_012_DOS_H                             EQU $1F
+CST_012_DOS_S                             EQU $20
+CST_012_DOS_DISK_N                        EQU $21
+CST_012_FILE_NAME                         EQU $22
+CST_012_ADDRESS_1                         EQU $2D
+CST_012_LENGTH_1                          EQU $2F
+CST_012_LOAD_ADDR_P                       EQU $31
+CST_012_LOAD_ADDR_H                       EQU $32
+CST_012_LOAD_ADDR_L                       EQU $33
+CST_012_MAINSTACK_H                       EQU $34
+CST_012_MAINSTACK_L                       EQU $35
+CST_012_APPSTACK_H                        EQU $36
+CST_012_APPSTACK_L                        EQU $37
+CST_012_LINK_H                            EQU $38
+CST_012_LINK_L                            EQU $39
+CST_012_CLUSTER                           EQU $3A
+CST_012_TRACE_FLAG_NBR                    EQU $3B
+CST_012_TRACE_FLAG_VALUE                  EQU $3C
+;-- COUNTERS
+CST_012_COUNTER_1_3                       EQU $3D
+CST_012_COUNTER_1_2                       EQU $3E
+CST_012_COUNTER_1_1                       EQU $3F
+;-- BURN IMAGE COUNTERS
+CST_012_PACKET_ACCUM                      EQU $40
+;-- REGISTER STORAGE
+CST_012_REGISTER_PTR                      EQU $41
+;-- MISCELLANEOUS VALUES
+CST_012_ALT_B_INTERRUPT                   EQU $42
+CST_012_REG14_AFTER_SYSCOPY_H             EQU $43
+CST_012_REG14_AFTER_SYSCOPY_L             EQU $44
+;-- DEBUG VALUES
+CST_012_TRACE_F                           EQU $45
+CST_012_TRACE_H                           EQU $46
+CST_012_TRACE_L                           EQU $47
+;-- CURRENT REGISTER PAGES
+CST_012_REG00_PAGE                        EQU $F0
+CST_012_REG01_PAGE                        EQU $F1
+CST_012_REG02_PAGE                        EQU $F2
+CST_012_REG03_PAGE                        EQU $F3
+CST_012_REG04_PAGE                        EQU $F4
+CST_012_REG05_PAGE                        EQU $F5
+CST_012_REG06_PAGE                        EQU $F6
+CST_012_REG07_PAGE                        EQU $F7
+CST_012_REG08_PAGE                        EQU $F8
+CST_012_REG09_PAGE                        EQU $F9
+CST_012_REG10_PAGE                        EQU $FA
+CST_012_REG11_PAGE                        EQU $FB
+CST_012_REG12_PAGE                        EQU $FC
+CST_012_REG13_PAGE                        EQU $FD
+CST_012_REG14_PAGE                        EQU $FE
+CST_012_REG15_PAGE                        EQU $FF
+
+
+CST_012_STATUS_OK                         EQU $00
+CST_012_STATUS_ERROR                      EQU $01
+
+
+
+; ----------------------------------------------------------
+;
+; MISCELLANEOUS VALUES
+;
+; DO NOT SET THE COMMON STORAGE SIZE
+; TO A VALUE >= $F0.  
+CST_012_COMMON_STORAGE_SIZE               EQU $47
+
+; THE FOLLOWING EQUATES MUST START AT $00 SINCE THEY
+; ARE USED MATHEMATICALLY TO DETERMINE AN ADDRESS
+; OFFSET.
+CST_012_SAVE_R11_R14                      EQU $00
+CST_012_RESTORE_R11_R14                   EQU $01
+
+CST_012_SAVE_R9_R14                       EQU $02
+CST_012_RESTORE_R9_R14                    EQU $03
+
+CST_012_SAVE_R11_R13                      EQU $04
+CST_012_RESTORE_R11_R13                   EQU $05
+
+CST_012_SAVE_R9_R15                       EQU $06
+CST_012_RESTORE_R9_R15                    EQU $07
+
+CST_012_SAVE_R12_R13                      EQU $08
+CST_012_RESTORE_R12_R13                   EQU $09
+
+CST_012_SAVE_R14                          EQU $0A
+CST_012_RESTORE_R14                       EQU $0B
+
+CST_012_SAVE_R11_R15                      EQU $0C
+CST_012_RESTORE_R11_R15                   EQU $0D
+
+CST_012_SAVE_R9_R13                       EQU $0E
+CST_012_RESTORE_R9_R13                    EQU $0F

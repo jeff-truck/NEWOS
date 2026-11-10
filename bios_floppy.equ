@@ -1,0 +1,241 @@
+;-----------------------------------------------------------
+; BIOS FLOPPY IO CONTROL
+; 
+BIOS_FLOPPY_FDCBOARD                      EQU $08
+BIOS_FLOPPY_IO_READ_MAIN_STATUS           EQU P4
+BIOS_FLOPPY_IO_WRITE_COMMAND              EQU P5
+BIOS_FLOPPY_IO_READ_RESULT                EQU P5
+BIOS_FLOPPY_IO_WRITE_DMA_CONTROL          EQU P4
+BIOS_FLOPPY_IO_WRITE_DMA_COUNT            EQU P7
+
+BIOS_FLOPPY_CHANNEL                       EQU $80
+BIOS_FLOPPY_CHN_WRITE_API_CMD             EQU P4
+BIOS_FLOPPY_CHN_READ_API_STATUS           EQU P4
+
+
+;-----------------------------------------------------------
+; BIOS FLOPPY DRIVE SPECIFICATIONS
+; SONY 920 3.5 CLASS UNITS
+;
+; SPECIFY BYTE 1
+; BITS 0-3 : HEAD UNLOAD TIME (HUT X 16 MILLISECONDS) 
+; BITS 4-7 : STEP RATE (( 16 - SRT) MILLISECONDS)
+
+; SPECIFY BYTE 2
+; BIT 0    : NON-DMA MODE
+; BITS 1-7 : HEAD LOAD TIME (HLT X 2 MILLISECONDS)
+
+; CURRENT SETUP  
+; BYTE 1 : 8F 10001111
+; BYTE 2 : 1E 00011110
+;
+; 1111 HUT = 15 X 16 = 240 MILLISECONDS
+; 1000 SRT = 16 - 8  = 8 MILLISECONDS 
+
+; 0001111 HLT = 15 X 2 = 30 MILLISECONDS
+
+BIOS_FLOPPY_DRIVE_SPECIFY_BYTE1               EQU %10001111 ; 8F
+BIOS_FLOPPY_DRIVE_SPECIFY_BYTE2               EQU %00011110 ; 1E
+
+;-----------------------------------------------------------
+; IOCB COMMAND VALUES TO FDC
+;
+; THE FIRST FOUR BYTES ARE USED BY THE DISK IO
+; BOARD CIRCUITRY.  THEY ARE NOT PASSED ON
+; TO THE FDC.
+BIOS_FLOPPY_CBA_DMA_NOP_MOTOR_ON              EQU %00001000
+BIOS_FLOPPY_CBA_DMA_IN_NO_INT_MOTOR_ON        EQU %00001011
+BIOS_FLOPPY_CBA_DMA_OUT_NO_INT_MOTOR_ON       EQU %00001010
+BIOS_FLOPPY_CBA_DMA_CNT_NA                    EQU %11111111
+;--
+BIOS_FLOPPY_CBA_DTL_ENTIRE_SECTOR             EQU $FF
+BIOS_FLOPPY_CBA_SPECIFY_FDC_CMD               EQU $03
+BIOS_FLOPPY_CBA_SENSE_INTERRUPT_FDC_CMD       EQU $08
+BIOS_FLOPPY_CBA_SENSE_DRIVE_STATUS_FDC_CMD    EQU $04
+BIOS_FLOPPY_CBA_READ_ID_FDC_CMD               EQU $4A
+BIOS_FLOPPY_CBA_RECALIBRATE_FDC_CMD           EQU $07
+BIOS_FLOPPY_CBA_SEEK_FDC_CMD                  EQU $0F
+BIOS_FLOPPY_CBA_READ_DIAGNOSTIC_FDC_CMD       EQU $62
+BIOS_FLOPPY_CBA_READ_FDC_CMD                  EQU $66   ; 0110-0110
+BIOS_FLOPPY_CBA_READ_MLTRK_FDC_CMD            EQU $E6   ; 1110-0110
+BIOS_FLOPPY_CBA_WRITE_FDC_CMD                 EQU $45   ; 0100-0101
+BIOS_FLOPPY_CBA_WRITE_MLTRK_FDC_CMD           EQU $C5   ; 1100-0101
+BIOS_FLOPPY_CBA_FORMAT_TRACK_FDC_CMD          EQU $4D
+
+;-----------------------------------------------------------
+; GENERAL VALUES
+;
+BIOS_FLOPPY_CMD_TABLE_ELEMENT_SIZE        EQU $0B
+BIOS_FLOPPY_MAXUNIT                       EQU $01
+BIOS_FLOPPY_TIMEOUT                       EQU $FFFF
+BIOS_FLOPPY_DISK_TRACKS                   EQU $4F
+BIOS_FLOPPY_SSL                           EQU $02
+BIOS_FLOPPY_TOTAL_SECTORS                 EQU 1440
+BIOS_FLOPPY_SPT                           EQU $09
+BIOS_FLOPPY_GPL_RW                        EQU $1B
+BIOS_FLOPPY_GPL_FMT                       EQU $54
+BIOS_FLOPPY_HPC                           EQU $02
+BIOS_FLOPPY_HPC_SPT                       EQU (BIOS_FLOPPY_SPT*BIOS_FLOPPY_HPC)
+BIOS_FLOPPY_SECTOR_SIZE                   EQU $0200
+BIOS_FLOPPY_MAX_LBA                       EQU 1439
+
+;-----------------------------------------------------------
+; BIOS EXEC COMMANDS
+;
+BIOS_FLOPPY_CMD_SPECIFY                       EQU $00
+BIOS_FLOPPY_CMD_RECALIBRATE                   EQU $01
+BIOS_FLOPPY_CMD_SEEK_LBA                      EQU $02
+BIOS_FLOPPY_CMD_SEEK_CHS                      EQU $03
+BIOS_FLOPPY_CMD_READ_LBA                      EQU $04
+BIOS_FLOPPY_CMD_WRITE_LBA                     EQU $05
+BIOS_FLOPPY_CMD_FORMAT                        EQU $06
+BIOS_FLOPPY_CMD_READ_CHS                      EQU $07
+BIOS_FLOPPY_CMD_WRITE_CHS                     EQU $08
+BIOS_FLOPPY_CMD_READ_CYL_LBA                  EQU $09
+BIOS_FLOPPY_CMD_WRITE_CYL_LBA                 EQU $0A
+
+;-----------------------------------------------------------
+; BIOS FLOPPY LOW LEVEL COMMANDS
+;
+BIOS_FLOPPY_LL_SPECIFY                        EQU $01
+BIOS_FLOPPY_LL_RECALIBRATE                    EQU $02
+BIOS_FLOPPY_LL_SENSE_DRIVE_STATUS             EQU $03
+BIOS_FLOPPY_LL_FORMAT                         EQU $04
+BIOS_FLOPPY_LL_SEEK                           EQU $05
+BIOS_FLOPPY_LL_READ_SECTOR                    EQU $06
+BIOS_FLOPPY_LL_READ_DIAGNOSTIC                EQU $07
+BIOS_FLOPPY_LL_WRITE_SECTOR                   EQU $08
+BIOS_FLOPPY_LL_READ_ID                        EQU $09
+BIOS_FLOPPY_LL_SIS                            EQU $0A
+
+;-----------------------------------------------------------
+; LOW LEVEL ERROR FLAGS AND CODES
+;
+BIOS_FLOPPY_LL_ERR_FLG_ERROR_NO               EQU $00
+BIOS_FLOPPY_LL_ERR_FLG_ERROR_YES              EQU $01
+
+BIOS_FLOPPY_LL_ERR_CD_ERROR_NO                EQU $00
+BIOS_FLOPPY_LL_ERR_CD_105_LOOP1_TIMEOUT       EQU $01
+BIOS_FLOPPY_LL_ERR_CD_110_LOOP1_TIMEOUT       EQU $02
+BIOS_FLOPPY_LL_ERR_CD_115_LOOP1_TIMEOUT       EQU $03
+BIOS_FLOPPY_LL_ERR_CD_120_LOOP1_TIMEOUT       EQU $04
+BIOS_FLOPPY_LL_ERR_CD_125_LOOP1_TIMEOUT       EQU $05
+BIOS_FLOPPY_LL_ERR_CD_125_LOOP2_TIMEOUT       EQU $05
+BIOS_FLOPPY_LL_ERR_CD_120_RESULTS_ORPHANED    EQU $07
+BIOS_FLOPPY_LL_ERR_CD_114_BAD_RESULT_PATTERN  EQU $08
+BIOS_FLOPPY_LL_ERR_CD_200_ERROR_DETECTED      EQU $0A
+BIOS_FLOPPY_LL_ERR_CD_000_BAD_LBA             EQU $0B
+
+;-----------------------------------------------------------
+;- INPUT INTERFACE BYTES
+BIOS_FLOPPY_CMD                           EQU $00
+BIOS_FLOPPY_UNIT                          EQU $01
+BIOS_FLOPPY_CYLINDER                      EQU $02
+BIOS_FLOPPY_HEAD                          EQU $03
+BIOS_FLOPPY_SECTOR                        EQU $04
+BIOS_FLOPPY_LBA                           EQU $05
+BIOS_FLOPPY_SC                            EQU $07
+BIOS_FLOPPY_DMA_P                         EQU $08
+BIOS_FLOPPY_DMA_H                         EQU $09
+BIOS_FLOPPY_DMA_L                         EQU $0A
+;- LOW LEVEL CONTROL
+BIOS_FLOPPY_LL_CMD                        EQU $0B
+BIOS_FLOPPY_LL_CUR_STEP                   EQU $0C
+BIOS_FLOPPY_LL_CMD_ACT                    EQU $0D
+BIOS_FLOPPY_LL_ERR_FLG                    EQU $0E
+BIOS_FLOPPY_LL_ERR_CD                     EQU $0F
+BIOS_FLOPPY_LL_LST_STP                    EQU $10
+BIOS_FLOPPY_LL_CMD_BYTES                  EQU $11
+BIOS_FLOPPY_LL_RES_BYTES                  EQU $12
+BIOS_FLOPPY_LL_RES_PAT                    EQU $13
+BIOS_FLOPPY_LL_RES_CNT                    EQU $14
+;- FDC STATUS BYTES
+BIOS_FLOPPY_FDC_STATUS                    EQU $16
+BIOS_FLOPPY_FDC_RESULT_1                  EQU $17
+BIOS_FLOPPY_FDC_RESULT_2                  EQU $18
+BIOS_FLOPPY_FDC_RESULT_3                  EQU $19
+BIOS_FLOPPY_FDC_RESULT_4                  EQU $1A
+BIOS_FLOPPY_FDC_RESULT_5                  EQU $1B
+BIOS_FLOPPY_FDC_RESULT_6                  EQU $1C
+BIOS_FLOPPY_FDC_RESULT_7                  EQU $1D
+BIOS_FLOPPY_FDC_RESULT_8                  EQU $1E
+BIOS_FLOPPY_FDC_RESULT_9                  EQU $1F
+BIOS_FLOPPY_FDC_RESULT_CD_1               EQU $20
+BIOS_FLOPPY_FDC_DUMMY_STATUS              EQU $21
+;-- COMMAND BUILD AREA
+BIOS_FLOPPY_CBA_DMA_CMD                   EQU $23
+BIOS_FLOPPY_CBA_DMA_CNT                   EQU $24
+BIOS_FLOPPY_CBA_CMD_1                     EQU $25
+BIOS_FLOPPY_CBA_CMD_2                     EQU $26
+BIOS_FLOPPY_CBA_CMD_3                     EQU $27
+BIOS_FLOPPY_CBA_CMD_4                     EQU $28
+BIOS_FLOPPY_CBA_CMD_5                     EQU $29
+BIOS_FLOPPY_CBA_CMD_6                     EQU $2A
+BIOS_FLOPPY_CBA_CMD_7                     EQU $2B
+BIOS_FLOPPY_CBA_CMD_8                     EQU $2C
+BIOS_FLOPPY_CBA_CMD_9                     EQU $2D
+BIOS_FLOPPY_CBA_CMD_10                    EQU $2E
+BIOS_FLOPPY_CBA_CMD_11                    EQU $2F
+BIOS_FLOPPY_SIS_CMD_1                     EQU $30
+BIOS_FLOPPY_SIS_CMD_2                     EQU $31
+BIOS_FLOPPY_SIS_CMD_3                     EQU $32
+;-- SCRATCH PAD VALUES
+BIOS_FLOPPY_SPV_W1                        EQU $33
+BIOS_FLOPPY_SPV_W2                        EQU $35
+BIOS_FLOPPY_SPV_W3                        EQU $37
+BIOS_FLOPPY_SPV_B1                        EQU $39
+BIOS_FLOPPY_SPV_B2                        EQU $3A
+BIOS_FLOPPY_SPV_B3                        EQU $3B
+BIOS_FLOPPY_SPV_B4                        EQU $3C
+BIOS_FLOPPY_SPV_B5                        EQU $3D
+BIOS_FLOPPY_SPV_B6                        EQU $3E
+;-- FORMAT CHRN AREA
+BIOS_FLOPPY_CHRN_1                        EQU $3F
+BIOS_FLOPPY_CHRN_2                        EQU $43
+BIOS_FLOPPY_CHRN_3                        EQU $47
+BIOS_FLOPPY_CHRN_4                        EQU $4B
+BIOS_FLOPPY_CHRN_5                        EQU $4F
+BIOS_FLOPPY_CHRN_6                        EQU $53
+BIOS_FLOPPY_CHRN_7                        EQU $57
+BIOS_FLOPPY_CHRN_8                        EQU $5B
+BIOS_FLOPPY_CHRN_9                        EQU $5F
+;-- MISCELLANEOUS COMPUTE VALUES
+BIOS_FLOPPY_DMA_CNT                       EQU $63
+BIOS_FLOPPY_EOT                           EQU $64
+;-- BIOS CHANNEL COMMAND BYTES
+BIOS_FLOPPY_CHN_BYTE1                     EQU $80
+BIOS_FLOPPY_CHN_BYTE2                     EQU $81
+BIOS_FLOPPY_CHN_BYTE3                     EQU $82
+BIOS_FLOPPY_CHN_BYTE4                     EQU $83
+BIOS_FLOPPY_CHN_BYTE5                     EQU $84
+BIOS_FLOPPY_CHN_BYTE6                     EQU $85
+BIOS_FLOPPY_CHN_BYTE7                     EQU $86
+BIOS_FLOPPY_CHN_BYTE8                     EQU $87
+BIOS_FLOPPY_CHN_BYTE9                     EQU $88
+BIOS_FLOPPY_CHN_BYTE10                    EQU $89
+BIOS_FLOPPY_CHN_BYTE11                    EQU $8A
+BIOS_FLOPPY_CHN_BYTE12                    EQU $8B
+BIOS_FLOPPY_CHN_BYTE13                    EQU $8C
+BIOS_FLOPPY_CHN_BYTE14                    EQU $8D
+BIOS_FLOPPY_CHN_BYTE15                    EQU $8E
+BIOS_FLOPPY_CHN_BYTE16                    EQU $8F
+BIOS_FLOPPY_CHN_CMD_BYTES                 EQU $90
+BIOS_FLOPPY_CHN_CMD_BTS                   EQU $91
+BIOS_FLOPPY_CHN_CMD_STATUS                EQU $92
+BIOS_FLOPPY_CHN_API_STATUS                EQU $93
+
+;-- ERROR CODES FROM CHANNEL CALL
+BIOS_FLOPPY_CHN_ERR_CMD_SEND_TIMEOUT      EQU $F0
+
+
+; ----------------------------------------------------------
+;
+; API STATUS CODES
+;
+FC_STATUS_WAITING_ON_HOST                 EQU $00
+FC_STATUS_CONTINUE                        EQU $01
+FC_STATUS_PROCESSING                      EQU $02
+FC_STATUS_COMPLETED                       EQU $03
+;--
+FC_STATUS_INVALID_COMMAND                 EQU $80
+FC_STATUS_API_TIMEOUT                     EQU $81

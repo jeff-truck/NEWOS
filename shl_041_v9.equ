@@ -1,0 +1,71 @@
+;-----------------------------------------------------------
+; SHELL MISCELLANEOUS VALUES
+;
+SHL_041_SHELL_UNIT_SIZE                   EQU $09
+SHL_041_NUL                               EQU $00
+SHL_041_PERIOD                            EQU '.'
+SHL_041_SPACE                             EQU ' '
+SHL_041_IO_READ                           EQU $00
+SHL_041_IO_WRITE                          EQU $01
+SHL_041_COLON                             EQU ':'
+SHL_041_MAX_UNIT                          EQU $01
+
+; ----------------------------------------------------------
+; SHELL COMMAND VALIDATION MASKS
+;
+SHL_041_003_VALIDATION_MASK_CNT           EQU 41
+
+; ----------------------------------------------------------
+; HELPFUL EQUATES
+;
+SHL_041_PP_NOT_CD_MODE                    EQU $00
+SHL_041_PP_CD_MODE                        EQU $01
+
+SHL_041_ODF_STATUS_NEW                    EQU 'N'
+SHL_041_ODF_STATUS_OLD                    EQU 'O'
+
+; ----------------------------------------------------------
+; PARSE PATH STORAGE OFFSETS
+;
+SHL_041_PPA_RETURN_CD                     EQU $00
+SHL_041_PPA_UNIT                          EQU $01
+SHL_041_PPA_TOTAL_ITEMS                   EQU $02
+SHL_041_PPA_CURRENT_ITEM                  EQU $03
+SHL_041_PPA_LAST_ITEM                     EQU $04
+SHL_041_PPA_NEXT_PARSE_START              EQU $07
+SHL_041_PPA_FIRST_ITEM                    EQU $0A
+
+SHL_041_PPA_OK                            EQU $00
+SHL_041_PPA_BAD_UNIT                      EQU $01
+SHL_041_PPA_INV_PATH_FILENM               EQU $02
+
+; ----------------------------------------------------------
+; PROCESS PATH RESULT VALUES
+;
+SHL_041_PP_RESULT_NO_ITEMS                EQU $01
+
+SHL_041_PP_RESULT_P_NOT_FOUND             EQU $01
+SHL_041_PP_RESULT_I_FOUND                 EQU $02
+SHL_041_PP_RESULT_I_NOT_FOUND             EQU $03
+
+SHL_041_PP_RESULT_NOT_MOUNTED             EQU $10
+
+SHL_041_PP_RESULT_DOS_ERROR               EQU $81
+
+; ----------------------------------------------------------
+; SUBFUNCTION FUNCTION CODES
+;
+SHL_041_SF_PARSE_PROCESS_PATH             EQU $01
+SHL_041_SF_PARSE_PROCESS_PATH_OS          EQU $02
+
+; ----------------------------------------------------------
+; SUBFUNCTION RETURN CODES
+;
+SHL_041_SF_RC_OK                          EQU $00
+SHL_041_SF_RC_INV_FUNC_CD                 EQU $01
+SHL_041_SF_RC_INV_ARG                     EQU $02
+SHL_041_SF_RC_NO_MOUNT                    EQU $03
+SHL_041_SF_RC_DOS_ERROR                   EQU $04
+SHL_041_SF_RC_P_NOT_FOUND                 EQU $05
+SHL_041_SF_RC_I_NOT_FOUND                 EQU $06
+SHL_041_SF_RC_I_FOUND                     EQU $07

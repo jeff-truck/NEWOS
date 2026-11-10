@@ -1,0 +1,61 @@
+* DM            DUMP MEMORY
+  WM            WRITE MEMORY
+* DR            DUMP REGISTERS
+* DBR           DISK BROWSE
+* DC            DOS COMMAND
+* SF            SEND FILE
+* FM            FILL MEMORY
+  MM            MOVE MEMORY
+  DD            DUMP LAST IOCB
+  EX            EXECUTE
+  T1            TEST 1
+  
+* DC            DOS COMMAND
+* DC FD         FORMAT DISK
+
+  SC            SHELL COMMAND
+  SC UX         SET ACTIVE UNIT
+  SC MKDIR      MAKE DIRECTORY
+  SC DIR        DIRECTORY LISTING
+  SC CD         CHANGE DIRECTORY
+  SC PWD        PRINT WORKING DIRECTORY
+  SC RMDIR      REMOVE DIRECTORY
+  SC RM         REMOVE FILE
+  SC B1         BATCH 1
+  SC WBF        WRITE BINARY FILE
+  SC RBF        READ BINARY FILE
+  SC FI         DISPLAY FILE INFORMATION
+  SC T1-T4      TEST 1-4
+  
+  
+  
+B1         BATCH 1
+* CD         CHANGE DIRECTORY
+DBR           DISK BROWSE
+* DIR        DIRECTORY LISTING
+* DM            DUMP MEMORY
+* DR            DUMP REGISTERS
+EX            EXECUTE
+* FD         FORMAT DISK
+FI         DISPLAY FILE INFORMATION
+* FM            FILL MEMORY
+* MKDIR      MAKE DIRECTORY
+MM            MOVE MEMORY
+* MX         MOUNT UNIT
+PWD        PRINT WORKING DIRECTORY
+RBF        READ BINARY FILE
+RM         REMOVE FILE
+RMDIR      REMOVE DIRECTORY
+SF            SEND FILE
+T1
+T2
+T3
+T4
+T5
+T6
+T7
+T8
+T9
+* UX         SET ACTIVE UNIT
+WBF        WRITE BINARY FILE
+WM            WRITE MEMORY
