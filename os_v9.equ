@@ -274,11 +274,11 @@ CSA_PAGE_REG2                             EQU $02
 CSA_PAGE_REG3                             EQU $03
 CSA_PAGE_REG4                             EQU $04
 CSA_PAGE_REG5                             EQU $05
-CSA_PAGE_REG6                             EQU $07
-CSA_PAGE_REG7                             EQU $08
-CSA_PAGE_REG8                             EQU $09
-CSA_PAGE_REG9                             EQU $0A
-CSA_PAGE_REG10                            EQU $0B
+CSA_PAGE_REG6                             EQU $06
+CSA_PAGE_REG7                             EQU $07
+CSA_PAGE_REG8                             EQU $08
+CSA_PAGE_REG9                             EQU $09
+CSA_PAGE_REG10                            EQU $0A
 CSA_PAGE_REG11                            EQU $0B
 CSA_PAGE_REG12                            EQU $0C
 CSA_PAGE_REG13                            EQU $0D
