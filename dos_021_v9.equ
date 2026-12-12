@@ -63,9 +63,9 @@ DOS_021_FCB_WRITE_DYNAMIC_SECTOR          EQU $0A
 DOS_021_FCB_CLOSE_FILE                    EQU $0B
 DOS_021_FCB_READ_CYLINDER                 EQU $0C
 DOS_021_FCB_WRITE_CYLINDER                EQU $0D
-DOS_021_FCB_READ_SEQ_LENGTH               EQU $0E
+DOS_021_FCB_READ_SEQ_FIXED                EQU $0E
 DOS_021_FCB_READ_SEQ_DELIMITED            EQU $0F
-DOS_021_FCB_WRITE_SEQ_LENGTH              EQU $10
+DOS_021_FCB_WRITE_SEQ_FIXED               EQU $10
 DOS_021_FCB_WRITE_SEQ_DELIMITED           EQU $11
 DOS_021_FCB_BM_SYNC_SETUP                 EQU $12
 ;--
@@ -179,15 +179,19 @@ DOS_021_FILE_NOT_OPENED                   EQU $00
 DOS_021_FILE_OPENED                       EQU $FF
 ;--
 DOS_021_FILE_CLOSED                       EQU $00
+;--
 DOS_021_FILE_OPEN_READ                    EQU $80
 DOS_021_FILE_OPEN_WRITE                   EQU $40
 DOS_021_FILE_OPEN_RST_WRITE               EQU $48
+;--
 DOS_021_FILE_OPEN_DYN_READ                EQU $90
 DOS_021_FILE_OPEN_DYN_WRITE               EQU $50 
 DOS_021_FILE_OPEN_DYN_RST_WRITE           EQU $58
+;--
 DOS_021_FILE_OPEN_SEQ_READ                EQU $A0
 DOS_021_FILE_OPEN_SEQ_WRITE               EQU $60
 DOS_021_FILE_OPEN_SEQ_RST_WRITE           EQU $68
+;--
 DOS_021_FILE_BAD_MODE_CODE                EQU $C8
 ;--
 DOS_021_OMB_READ                          EQU %10000000
@@ -220,7 +224,7 @@ DOS_021_FCB_FAT_OFFSET_SIZE               EQU $09
 DOS_021_DIR_BUFFER_0                      EQU $00
 DOS_021_DIR_BUFFER_1                      EQU $01
 ;--
-DOS_021_SEQ_MODE_RAW                      EQU 'R'
+DOS_021_SEQ_MODE_FIXED                    EQU 'F'
 DOS_021_SEQ_MODE_DELIMITED                EQU 'D'
 
 ;

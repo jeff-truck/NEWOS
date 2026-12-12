@@ -13,7 +13,7 @@ SHL_041_MAX_UNIT                          EQU $01
 ; ----------------------------------------------------------
 ; SHELL COMMAND VALIDATION MASKS
 ;
-SHL_041_003_VALIDATION_MASK_CNT           EQU 41
+SHL_041_003_VALIDATION_MASK_CNT           EQU 45
 
 ; ----------------------------------------------------------
 ; HELPFUL EQUATES
